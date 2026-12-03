@@ -804,6 +804,10 @@ def main():
                 raise RuntimeError(f"marcador {k} não está no modelo")
             t = t.replace(k, v)
         open(os.path.join(saida, "index.html"), "w", encoding="utf-8").write(t)
+        # páginas próprias de cada parlamentar, lista e sitemap (para aparecer no Google)
+        import paginas_seo
+        npag = paginas_seo.gerar(saida, "camara", DEPS, NOTA, CU, EMD, NR, atual["data"], sv.get("det"))
+        log(f"  páginas de busca: {npag} perfis + lista + sitemap")
         # lista resumida para a entrada unificada do Radar Nas Ruas (www.nasruas.com.br/radar/)
         ntm = {r[0]: r for r in NOTA}
         lista = {"casa": "camara", "data": atual["data"], "custo_total": sc.get("custo_total"),
