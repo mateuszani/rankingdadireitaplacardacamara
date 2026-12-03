@@ -3,8 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Radar Nas Ruas · Congresso</title>
-<meta name="description" content="Encontre seu deputado ou senador e veja como ele trabalha, vota e quanto custa. Câmara e Senado em um só lugar.">
+<title>Radar Nas Ruas: nota de deputados e senadores, ranking por estado</title>
+<meta name="description" content="Encontre seu deputado federal ou senador e veja a nota, a presença, os votos, os gastos e as emendas. Ranking do Congresso e de cada estado, com dados oficiais da Câmara e do Senado.">
+<link rel="canonical" href="https://nasruas.com.br/radar/">
+<meta name="theme-color" content="#071C12"><link rel="icon" href="/img/logo-cor.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Movimento Nas Ruas"><meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Radar Nas Ruas: nota de deputados e senadores, ranking por estado"><meta property="og:description" content="Encontre seu deputado federal ou senador e veja a nota, a presença, os votos, os gastos e as emendas. Ranking do Congresso e de cada estado, com dados oficiais da Câmara e do Senado."><meta property="og:url" content="https://nasruas.com.br/radar/">
+<meta property="og:image" content="https://nasruas.com.br/img/og-nasruas.jpg"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Radar Nas Ruas: nota de deputados e senadores, ranking por estado", "url": "https://nasruas.com.br/radar/", "description": "Encontre seu deputado federal ou senador e veja a nota, a presença, os votos, os gastos e as emendas. Ranking do Congresso e de cada estado, com dados oficiais da Câmara e do Senado.", "inLanguage": "pt-BR", "isPartOf": {"@type": "WebSite", "name": "Movimento Nas Ruas", "url": "https://nasruas.com.br/"}, "publisher": {"@type": "NGO", "name": "Movimento Nas Ruas", "url": "https://nasruas.com.br/"}}</script>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: fiscalização direta, sem enrolação.
@@ -169,7 +175,7 @@ function estado(uf){const box=$('#estado');if(!uf||!ALL.length){box.hidden=true;
   <div><h3>Média por partido no estado</h3><table><thead><tr><th>Partido</th><th>Média</th><th>Com nota</th></tr></thead><tbody>${pr.map(([k,m,t])=>`<tr><td>${k}</td><td><b>${f1(m.m)}</b></td><td>${m.n} de ${t}</td></tr>`).join('')}</tbody></table></div></div>
   <button class="ebtn" id="ecard" type="button">Baixar card do estado (JPEG)</button><button class="ebtn o" id="elink" type="button">Copiar link desta página</button>
   <a class="ebtn o" href="/radarnasruascamarafederal/#buscar-${uf}">O que pediram para ${UFN[uf]}</a></div>`;
-  box.hidden=false;
+  document.title=`Bancada de ${UFN[uf]}: nota de deputados e senadores | Radar Nas Ruas`;box.hidden=false;
   $('#elink').onclick=async()=>{const u=location.origin+location.pathname+'#uf-'+uf;try{await navigator.clipboard.writeText(u);$('#elink').textContent='Link copiado!'}catch(e){prompt('Copie o link:',u)}};
   $('#ecard').onclick=()=>cardUF(uf,all,mc,ms,top,bot)}
 async function cardUF(uf,all,mc,ms,top,bot){try{await document.fonts.ready}catch(e){}
