@@ -1,20 +1,23 @@
 {
- "_leia": "Leis que dividiram o Congresso: lista escolhida à mão, aprovada pelo Mateus em 08/12/2026. Só entram votações polêmicas de fato; datas comemorativas e assuntos burocráticos ficam de fora. id = código oficial da votação; titulo = resumo em linguagem simples, fiel à ementa oficial. Para tirar uma lei, apague o bloco dela; para pôr, copie um bloco e troque id, sigla e titulo. Se a lista ficar vazia, o site volta à regra automática antiga.",
+ "_leia": "Leis que dividiram o Congresso: lista escolhida à mão, aprovada pelo Mateus em 08/12/2026. Só entram votações polêmicas de fato; datas comemorativas e assuntos burocráticos ficam de fora. id = código oficial da votação; titulo = resumo em linguagem simples, fiel à ementa oficial. Para tirar uma lei, apague o bloco dela; para pôr, copie um bloco e troque id, sigla e titulo. Se a lista ficar vazia, o site volta à regra automática antiga. Campo \"posicao\" (S ou N) = posição do Nas Ruas, aprovada pelo Mateus em 08/12/2026; sem o campo, vale a de posicoes_nasruas.json; sem nenhuma, o site não mostra posição.",
  "votacoes": [
   {
    "id": "2525122-81",
    "sigla": "REP 2/2025",
-   "titulo": "Cassação do mandato da deputada Carla Zambelli, condenada pelo STF (eram precisos 257 votos Sim)"
+   "titulo": "Cassação do mandato da deputada Carla Zambelli, condenada pelo STF (eram precisos 257 votos Sim)",
+   "posicao": "N"
   },
   {
    "id": "2358548-89",
    "sigla": "PL 2162/2023",
-   "titulo": "PL da Dosimetria: diminui as penas de crimes contra a democracia, como as dos condenados pelo 8 de janeiro"
+   "titulo": "PL da Dosimetria: diminui as penas de crimes contra a democracia, como as dos condenados pelo 8 de janeiro",
+   "posicao": "S"
   },
   {
    "id": "2579832-62",
    "sigla": "PL 5582/2025",
-   "titulo": "PL Antifacção: Marco Legal de Combate ao Crime Organizado"
+   "titulo": "PL Antifacção: Marco Legal de Combate ao Crime Organizado",
+   "posicao": "S"
   },
   {
    "id": "2482078-57",
@@ -24,22 +27,26 @@
   {
    "id": "2564763-24",
    "sigla": "SAP 2/2025",
-   "titulo": "Suspende a ação penal do STF contra o deputado Gustavo Gayer (PL-GO)"
+   "titulo": "Suspende a ação penal do STF contra o deputado Gustavo Gayer (PL-GO)",
+   "posicao": "S"
   },
   {
    "id": "2270800-160",
    "sigla": "PEC 3/2021",
-   "titulo": "PEC das Prerrogativas (chamada de PEC da Blindagem): muda as proteções legais de deputados e senadores (2º turno)"
+   "titulo": "PEC das Prerrogativas (chamada de PEC da Blindagem): muda as proteções legais de deputados e senadores (2º turno)",
+   "posicao": "N"
   },
   {
    "id": "257161-454",
    "sigla": "PL 2159/2021",
-   "titulo": "Nova lei geral do licenciamento ambiental (aprova as mudanças feitas pelo Senado)"
+   "titulo": "Nova lei geral do licenciamento ambiental (aprova as mudanças feitas pelo Senado)",
+   "posicao": "S"
   },
   {
    "id": "2351284-38",
    "sigla": "PL 1112/2023",
-   "titulo": "Endurece a progressão de regime para quem matar policial ou outro agente de segurança"
+   "titulo": "Endurece a progressão de regime para quem matar policial ou outro agente de segurança",
+   "posicao": "S"
   },
   {
    "id": "2515648-44",
@@ -49,7 +56,8 @@
   {
    "id": "2494565-52",
    "sigla": "SAP 1/2025",
-   "titulo": "Suspende a ação penal do STF contra o deputado Alexandre Ramagem (PL-RJ)"
+   "titulo": "Suspende a ação penal do STF contra o deputado Alexandre Ramagem (PL-RJ)",
+   "posicao": "S"
   },
   {
    "id": "2383019-54",
@@ -59,17 +67,20 @@
   {
    "id": "2439779-55",
    "sigla": "PL 1958/2021",
-   "titulo": "Reserva 30% das vagas de concursos públicos para pretos, pardos, indígenas e quilombolas"
+   "titulo": "Reserva 30% das vagas de concursos públicos para pretos, pardos, indígenas e quilombolas",
+   "posicao": "N"
   },
   {
    "id": "2352476-168",
    "sigla": "PEC 9/2023",
-   "titulo": "Perdoa os partidos que não cumpriram a cota mínima de dinheiro para candidaturas de mulheres e de pessoas negras (2º turno)"
+   "titulo": "Perdoa os partidos que não cumpriram a cota mínima de dinheiro para candidaturas de mulheres e de pessoas negras (2º turno)",
+   "posicao": "N"
   },
   {
    "id": "2349493-82",
    "sigla": "PL 709/2023",
-   "titulo": "Muda a lei da reforma agrária para impor impedimentos a quem invade propriedades"
+   "titulo": "Muda a lei da reforma agrária para impor impedimentos a quem invade propriedades",
+   "posicao": "S"
   },
   {
    "id": "2423268-40",
@@ -79,22 +90,26 @@
   {
    "id": "2376169-62",
    "sigla": "PL 3780/2023",
-   "titulo": "Aumenta as penas de furto e roubo"
+   "titulo": "Aumenta as penas de furto e roubo",
+   "posicao": "S"
   },
   {
    "id": "2364109-35",
    "sigla": "PL 2720/2023",
-   "titulo": "Cria o crime de discriminar políticos e pessoas investigadas, como negar a abertura de conta em banco"
+   "titulo": "Cria o crime de discriminar políticos e pessoas investigadas, como negar a abertura de conta em banco",
+   "posicao": "N"
   },
   {
    "id": "345311-270",
    "sigla": "PL 490/2007",
-   "titulo": "Marco temporal: terra indígena só onde havia ocupação indígena em 5 de outubro de 1988"
+   "titulo": "Marco temporal: terra indígena só onde havia ocupação indígena em 5 de outubro de 1988",
+   "posicao": "S"
   },
   {
    "id": "2196833-373",
    "sigla": "PEC 45/2019",
-   "titulo": "Reforma tributária: troca 5 impostos (PIS, Cofins, IPI, ICMS e ISS) por CBS e IBS (2º turno na Câmara)"
+   "titulo": "Reforma tributária: troca 5 impostos (PIS, Cofins, IPI, ICMS e ISS) por CBS e IBS (2º turno na Câmara)",
+   "posicao": "N"
   }
  ]
 }

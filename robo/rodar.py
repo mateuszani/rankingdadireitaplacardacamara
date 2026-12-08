@@ -512,7 +512,8 @@ def calcular_votacoes(dd, deps, titulos):
             sim = int(simnao.loc[i].get("Sim", 0)) if i in simnao.index else 0
             nao = int(simnao.loc[i].get("Não", 0)) if i in simnao.index else 0
             sel.append([i, data[i], it.get("sigla") or "", int(it.get("pid") or i.split("-")[0]), sim, nao, it["titulo"],
-                        "rejeitado" if re.match(r"^Rejeitad", desc) else "aprovado"])
+                        "rejeitado" if re.match(r"^Rejeitad", desc) else "aprovado",
+                        it.get("posicao") or NRC["votacoes"].get(i, {}).get("posicao") or ""])
         sel.sort(key=lambda v: v[1], reverse=True)
     # conferência do placar oficial de cada votação selecionada
     placar_ok = []
