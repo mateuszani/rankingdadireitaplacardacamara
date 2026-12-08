@@ -1,0 +1,100 @@
+{
+ "_leia": "Leis que dividiram o Congresso: lista escolhida à mão, aprovada pelo Mateus em 08/12/2026. Só entram votações polêmicas de fato; datas comemorativas e assuntos burocráticos ficam de fora. id = código oficial da votação; titulo = resumo em linguagem simples, fiel à ementa oficial. Para tirar uma lei, apague o bloco dela; para pôr, copie um bloco e troque id, sigla e titulo. Se a lista ficar vazia, o site volta à regra automática antiga.",
+ "votacoes": [
+  {
+   "id": "2525122-81",
+   "sigla": "REP 2/2025",
+   "titulo": "Cassação do mandato da deputada Carla Zambelli, condenada pelo STF (eram precisos 257 votos Sim)"
+  },
+  {
+   "id": "2358548-89",
+   "sigla": "PL 2162/2023",
+   "titulo": "PL da Dosimetria: diminui as penas de crimes contra a democracia, como as dos condenados pelo 8 de janeiro"
+  },
+  {
+   "id": "2579832-62",
+   "sigla": "PL 5582/2025",
+   "titulo": "PL Antifacção: Marco Legal de Combate ao Crime Organizado"
+  },
+  {
+   "id": "2482078-57",
+   "sigla": "PDL 3/2025",
+   "titulo": "Derruba a Resolução 258/2024 do Conanda, sobre o atendimento de crianças e adolescentes vítimas de violência sexual, incluindo o acesso ao aborto previsto em lei"
+  },
+  {
+   "id": "2564763-24",
+   "sigla": "SAP 2/2025",
+   "titulo": "Suspende a ação penal do STF contra o deputado Gustavo Gayer (PL-GO)"
+  },
+  {
+   "id": "2270800-160",
+   "sigla": "PEC 3/2021",
+   "titulo": "PEC das Prerrogativas (chamada de PEC da Blindagem): muda as proteções legais de deputados e senadores (2º turno)"
+  },
+  {
+   "id": "257161-454",
+   "sigla": "PL 2159/2021",
+   "titulo": "Nova lei geral do licenciamento ambiental (aprova as mudanças feitas pelo Senado)"
+  },
+  {
+   "id": "2351284-38",
+   "sigla": "PL 1112/2023",
+   "titulo": "Endurece a progressão de regime para quem matar policial ou outro agente de segurança"
+  },
+  {
+   "id": "2515648-44",
+   "sigla": "PDL 214/2025",
+   "titulo": "Derruba o decreto do governo que aumentou o IOF, imposto sobre crédito, câmbio e seguros"
+  },
+  {
+   "id": "2494565-52",
+   "sigla": "SAP 1/2025",
+   "titulo": "Suspende a ação penal do STF contra o deputado Alexandre Ramagem (PL-RJ)"
+  },
+  {
+   "id": "2383019-54",
+   "sigla": "PLP 177/2023",
+   "titulo": "Aumenta de 513 para 531 o número de deputados federais, a partir de 2027"
+  },
+  {
+   "id": "2439779-55",
+   "sigla": "PL 1958/2021",
+   "titulo": "Reserva 30% das vagas de concursos públicos para pretos, pardos, indígenas e quilombolas"
+  },
+  {
+   "id": "2352476-168",
+   "sigla": "PEC 9/2023",
+   "titulo": "Perdoa os partidos que não cumpriram a cota mínima de dinheiro para candidaturas de mulheres e de pessoas negras (2º turno)"
+  },
+  {
+   "id": "2349493-82",
+   "sigla": "PL 709/2023",
+   "titulo": "Muda a lei da reforma agrária para impor impedimentos a quem invade propriedades"
+  },
+  {
+   "id": "2423268-40",
+   "sigla": "CMC 1/2024",
+   "titulo": "Mantém a prisão do deputado Chiquinho Brazão, acusado de ser um dos mandantes do assassinato de Marielle Franco"
+  },
+  {
+   "id": "2376169-62",
+   "sigla": "PL 3780/2023",
+   "titulo": "Aumenta as penas de furto e roubo"
+  },
+  {
+   "id": "2364109-35",
+   "sigla": "PL 2720/2023",
+   "titulo": "Cria o crime de discriminar políticos e pessoas investigadas, como negar a abertura de conta em banco"
+  },
+  {
+   "id": "345311-270",
+   "sigla": "PL 490/2007",
+   "titulo": "Marco temporal: terra indígena só onde havia ocupação indígena em 5 de outubro de 1988"
+  },
+  {
+   "id": "2196833-373",
+   "sigla": "PEC 45/2019",
+   "titulo": "Reforma tributária: troca 5 impostos (PIS, Cofins, IPI, ICMS e ISS) por CBS e IBS (2º turno na Câmara)"
+  }
+ ]
+}

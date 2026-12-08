@@ -299,6 +299,15 @@ def carregar_posicoes():
     return c
 
 
+def carregar_polemicas():
+    """Lista escolhida à mão das leis que dividiram o Congresso (robo/leis_polemicas.json). Vazia = regra automática."""
+    try:
+        c = json.load(open(os.path.join(RAIZ, "robo", "leis_polemicas.json"), encoding="utf-8"))
+    except FileNotFoundError:
+        return []
+    return [v for v in c.get("votacoes", []) if v.get("id") and v.get("titulo")]
+
+
 def nota_nasruas(NOTA, ALIN, cfg, EQ=None):
     """Nota Nas Ruas: alinhamento (0-10 pela % de votos iguais à posição do movimento) + custo, mérito e presença
     (as mesmas notas de 0 a 10 por posição entre os colegas). Devolve {id: [nota, alinhamento%, n_votacoes]}."""
@@ -486,10 +495,25 @@ def calcular_votacoes(dd, deps, titulos):
         sim = int(simnao.loc[i].get("Sim", 0)); nao = int(simnao.loc[i].get("Não", 0))
         if i in titmap:
             t = titmap[i]
-            sel.append([i, data[i], t[2], t[3], sim, nao, t[6]])
+            sel.append([i, data[i], t[2], t[3], sim, nao, t[6], "aprovado"])
         else:
             sig, pid, tit = proposicao_da_votacao(i, desc)
-            sel.append([i, data[i], sig, pid, sim, nao, tit])
+            sel.append([i, data[i], sig, pid, sim, nao, tit, "aprovado"])
+    # lista escolhida à mão (leis polêmicas): se existir, substitui a regra automática
+    POL = carregar_polemicas()
+    if POL:
+        sel = []
+        for it in POL:
+            i = it["id"]
+            if i not in data:
+                log(f"  lei polêmica {i} ({it.get('sigla')}) ainda não está nos arquivos da Câmara: fica de fora por enquanto")
+                continue
+            desc = str(plen.descricao[i])
+            sim = int(simnao.loc[i].get("Sim", 0)) if i in simnao.index else 0
+            nao = int(simnao.loc[i].get("Não", 0)) if i in simnao.index else 0
+            sel.append([i, data[i], it.get("sigla") or "", int(it.get("pid") or i.split("-")[0]), sim, nao, it["titulo"],
+                        "rejeitado" if re.match(r"^Rejeitad", desc) else "aprovado"])
+        sel.sort(key=lambda v: v[1], reverse=True)
     # conferência do placar oficial de cada votação selecionada
     placar_ok = []
     for v in sel:
@@ -808,6 +832,9 @@ def main():
         import paginas_seo
         npag = paginas_seo.gerar(saida, "camara", DEPS, NOTA, CU, EMD, NR, atual["data"], sv.get("det"))
         log(f"  páginas de busca: {npag} perfis + lista + sitemap")
+        # foto oficial, contato e minibio de cada parlamentar (perfis.json e f/), só com dados oficiais
+        import perfis
+        perfis.gerar(saida, [d["id"] for d in deps], SITE_URL, log)
         # lista resumida para a entrada unificada do Radar Nas Ruas (www.nasruas.com.br/radar/)
         ntm = {r[0]: r for r in NOTA}
         lista = {"casa": "camara", "data": atual["data"], "custo_total": sc.get("custo_total"),
