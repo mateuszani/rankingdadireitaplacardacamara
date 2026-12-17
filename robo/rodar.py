@@ -573,7 +573,7 @@ def calcular_votacoes(dd, deps, titulos):
             continue
         s_ = sel_m.get(k)
         NRV.append([k, data[k][:10], v.get("sigla") or (s_[2] if s_ else ""), v.get("titulo") or (s_[6] if s_ else _txt(plen.descricao.get(k))[:200]),
-                    v["posicao"], float(v.get("peso") or 1)])
+                    v["posicao"], float(v.get("peso") or 1), v.get("tema") or ""])
     NRV.sort(key=lambda x: x[1], reverse=True)
     stats["nrv"], stats["det"] = NRV, DET
     return R, MX, DEPS, VY, sel, COD, stats
@@ -822,7 +822,7 @@ def main():
             log(f"  nota Nas Ruas: {len(NRC['votacoes'])} votações marcadas, {len(com)} deputados com nota nova"
                 + (f", média {sum(v[0] for v in com) / len(com):.1f}" if com else "") + ("" if NRC["ativa"] else " (ainda não ativa no site)"))
             if NRC["ativa"] and com:
-                NR = {"pesos": NRC["pesos"], "n": len(sv["nrv"]), "v": sv["nrv"],
+                NR = {"pesos": NRC["pesos"], "n": len(sv["nrv"]), "v": sv["nrv"], "p": [[k, x.get("titulo") or k, x.get("posicao"), x.get("tema") or ""] for k, x in (NRC.get("pautas") or {}).items() if k not in {v[2] for v in sv["nrv"]}],
                       "minimo": NRC["minimo_votacoes"], "a": {i: v[1:] for i, v in NRn.items()}, "e": sc.get("eq") or {}}
                 for r in NOTA:
                     r[1] = NRn[r[0]][0]
