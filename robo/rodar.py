@@ -326,6 +326,43 @@ def nota_nasruas(NOTA, ALIN, cfg, EQ=None):
     return out
 
 
+TIPOS_PAUTA = {"PEC": "Proposta de Emenda à Constituição", "PLP": "Projeto de Lei Complementar", "PL": "Projeto de Lei",
+               "PDL": "Projeto de Decreto Legislativo", "MPV": "Medida Provisória"}
+
+
+def votacoes_das_pautas(NRC, plen, data):
+    """Pautas que o Nas Ruas acompanha (posicoes_nasruas.json, 'pautas'): quando o plenário vota o texto principal,
+    a votação mais recente entra sozinha na nota e na lista das leis que dividiram o Congresso."""
+    novas = {}
+    for sig, cfg in (NRC.get("pautas") or {}).items():
+        m = re.match(r"^(PEC|PLP|PL|PDL|MPV)\s+(\d+)/(\d{4})$", sig.strip())
+        if not m or cfg.get("posicao") not in ("S", "N"):
+            continue
+        tipo, num, ano = m.groups()
+        n = int(num); num_rx = f"(?:{n}|{n:,}".replace(",", ".") + ")"
+        rx = re.compile(re.escape(TIPOS_PAUTA[tipo]) + r"\s+(?:n\S*\s*)?" + num_rx + r",?\s+de\s+" + ano, re.I)
+        achadas = []
+        for i, dt in data.items():
+            desc = _txt(plen.descricao.get(i))
+            mm = rx.search(desc)
+            if not re.match(r"^(Aprovad|Rejeitad)", desc) or not mm:
+                continue
+            # o que foi votado vem antes do nome do projeto: destaque, emenda, requerimento ou redação final não contam
+            if re.search(r"(Emenda|Destaque|destacad|Requerimento|preliminar|Redação Final|Parecer|Recurso|texto)", re.sub(r"Subemenda Substitutiva Global", "", desc[:mm.start()], flags=re.I), re.I):
+                continue
+            achadas.append((dt, int(i.split("-")[1]) if "-" in i else 0, i))
+        if achadas:
+            i = max(achadas)[2]
+            if i not in NRC["votacoes"]:
+                novas[i] = {"posicao": cfg["posicao"], "peso": cfg.get("peso", 1), "sigla": sig, "titulo": cfg.get("titulo") or sig,
+                            "tema": cfg.get("tema", ""), "auto": True}
+    if novas:
+        log(f"  pautas acompanhadas votadas no plenário: {', '.join(v['sigla'] for v in novas.values())} (entram na nota)")
+    NRC["votacoes"].update(novas)
+    NRC["auto"] = novas
+    return NRC
+
+
 def calcular_votacoes(dd, deps, titulos):
     vot = ler(dd, "votacoes", ["id", "data", "siglaOrgao", "descricao", "votosSim", "votosNao"])
     vv = ler(dd, "votacoesVotos", ["idVotacao", "voto", "deputado_id", "deputado_siglaPartido"])
@@ -451,7 +488,7 @@ def calcular_votacoes(dd, deps, titulos):
             s["govT"] += 1; s["gov"] += GOV[r.idVotacao] == mine_v
     import bisect
     # alinhamento com a posição do Nas Ruas (robo/posicoes_nasruas.json); faltar, abster ou obstruir conta como não alinhado
-    NRC = carregar_posicoes()
+    NRC = votacoes_das_pautas(carregar_posicoes(), plen, data)
     ALIN, DET = {}, {}
     if NRC["votacoes"]:
         marc = {k: v for k, v in NRC["votacoes"].items() if k in data and v.get("posicao") in ("S", "N")}
@@ -502,6 +539,8 @@ def calcular_votacoes(dd, deps, titulos):
     # lista escolhida à mão (leis polêmicas): se existir, substitui a regra automática
     POL = carregar_polemicas()
     if POL:
+        ja = {it["id"] for it in POL}
+        POL += [{"id": i, "sigla": v["sigla"], "titulo": v["titulo"], "posicao": v["posicao"]} for i, v in NRC.get("auto", {}).items() if i not in ja]
         sel = []
         for it in POL:
             i = it["id"]
@@ -533,7 +572,8 @@ def calcular_votacoes(dd, deps, titulos):
         if k not in data or v.get("posicao") not in ("S", "N"):
             continue
         s_ = sel_m.get(k)
-        NRV.append([k, data[k][:10], s_[2] if s_ else "", s_[6] if s_ else _txt(plen.descricao.get(k))[:200], v["posicao"], float(v.get("peso") or 1)])
+        NRV.append([k, data[k][:10], v.get("sigla") or (s_[2] if s_ else ""), v.get("titulo") or (s_[6] if s_ else _txt(plen.descricao.get(k))[:200]),
+                    v["posicao"], float(v.get("peso") or 1)])
     NRV.sort(key=lambda x: x[1], reverse=True)
     stats["nrv"], stats["det"] = NRV, DET
     return R, MX, DEPS, VY, sel, COD, stats
@@ -782,7 +822,7 @@ def main():
             log(f"  nota Nas Ruas: {len(NRC['votacoes'])} votações marcadas, {len(com)} deputados com nota nova"
                 + (f", média {sum(v[0] for v in com) / len(com):.1f}" if com else "") + ("" if NRC["ativa"] else " (ainda não ativa no site)"))
             if NRC["ativa"] and com:
-                NR = {"pesos": NRC["pesos"], "n": len([k for k, v in NRC["votacoes"].items() if v.get("posicao") in ("S", "N")]), "v": sv["nrv"],
+                NR = {"pesos": NRC["pesos"], "n": len(sv["nrv"]), "v": sv["nrv"],
                       "minimo": NRC["minimo_votacoes"], "a": {i: v[1:] for i, v in NRn.items()}, "e": sc.get("eq") or {}}
                 for r in NOTA:
                     r[1] = NRn[r[0]][0]

@@ -1,5 +1,5 @@
 {
- "_leia": "Posição do Movimento Nas Ruas em cada votação, definida pela coordenação na planilha 'Nota Nas Ruas — posição do movimento nas votações'. Enquanto 'ativa' for false, o site continua com a nota antiga (4 critérios). posicao: S ou N. peso: 1 a 3.",
+ "_leia": "Posição do Movimento Nas Ruas em cada votação. 'votacoes': votações já feitas, escolhidas por tema (anticorrupção, segurança, economia, valores), revisadas em 17/12/2026 (saíram datas comemorativas e assuntos burocráticos). 'pautas': projetos que o Nas Ruas acompanha e que ainda não foram votados no plenário; quando o plenário votar o texto principal, o robô coloca a votação na nota e na lista 'Leis que dividiram o Congresso' sozinho, na madrugada seguinte. posicao: S ou N. peso: 1 a 3.",
  "ativa": true,
  "minimo_votacoes": 1,
  "pesos": {
@@ -10,87 +10,195 @@
   "emendas": 0.1
  },
  "votacoes": {
-  "2580259-24": {
+  "2270800-160": {
    "posicao": "N",
-   "peso": 1
+   "peso": 1,
+   "sigla": "PEC 3/2021",
+   "titulo": "PEC da Blindagem: dificulta processar e prender deputados e senadores (2º turno)",
+   "tema": "anticorrupção"
   },
-  "2382675-97": {
+  "2352476-168": {
    "posicao": "N",
-   "peso": 1
+   "peso": 1,
+   "sigla": "PEC 9/2023",
+   "titulo": "Perdoa os partidos que não cumpriram a cota mínima de dinheiro para candidaturas de mulheres e de pessoas negras (2º turno)",
+   "tema": "anticorrupção"
   },
-  "2351506-122": {
+  "2364109-35": {
+   "posicao": "N",
+   "peso": 1,
+   "sigla": "PL 2720/2023",
+   "titulo": "Cria o crime de discriminar políticos e pessoas investigadas, como negar a abertura de conta em banco",
+   "tema": "anticorrupção"
+  },
+  "2387067-33": {
+   "posicao": "N",
+   "peso": 1,
+   "sigla": "PLP 192/2023",
+   "titulo": "Muda a Lei da Ficha Limpa: a inelegibilidade de 8 anos passa a contar mais cedo, e o político condenado volta antes às eleições",
+   "tema": "anticorrupção"
+  },
+  "2579832-62": {
    "posicao": "S",
-   "peso": 1
+   "peso": 1,
+   "sigla": "PL 5582/2025",
+   "titulo": "PL Antifacção: Marco Legal de Combate ao Crime Organizado",
+   "tema": "segurança"
   },
-  "2595984-34": {
-   "posicao": "N",
-   "peso": 1
-  },
-  "2578879-38": {
-   "posicao": "N",
-   "peso": 1
-  },
-  "2603342-42": {
-   "posicao": "N",
-   "peso": 1
-  },
-  "2562173-30": {
-   "posicao": "N",
-   "peso": 1
-  },
-  "2541109-88": {
-   "posicao": "N",
-   "peso": 1
-  },
-  "2482078-57": {
+  "2351284-38": {
    "posicao": "S",
-   "peso": 1
+   "peso": 1,
+   "sigla": "PL 1112/2023",
+   "titulo": "Endurece a progressão de regime para quem matar policial ou outro agente de segurança",
+   "tema": "segurança"
   },
-  "2564274-37": {
-   "posicao": "N",
-   "peso": 1
+  "2376169-62": {
+   "posicao": "S",
+   "peso": 1,
+   "sigla": "PL 3780/2023",
+   "titulo": "Aumenta as penas de furto e roubo",
+   "tema": "segurança"
   },
-  "2270800-135": {
-   "posicao": "N",
-   "peso": 1
-  },
-  "2490985-54": {
-   "posicao": "N",
-   "peso": 1
+  "2358548-89": {
+   "posicao": "S",
+   "peso": 1,
+   "sigla": "PL 2162/2023",
+   "titulo": "PL da Dosimetria: diminui as penas de crimes contra a democracia, como as dos condenados pelo 8 de janeiro",
+   "tema": "segurança"
   },
   "2515648-44": {
    "posicao": "S",
-   "peso": 1
+   "peso": 1,
+   "sigla": "PDL 214/2025",
+   "titulo": "Derruba o decreto do governo que aumentou o IOF, imposto sobre crédito, câmbio e seguros",
+   "tema": "economia"
   },
-  "2383019-54": {
+  "2196833-373": {
    "posicao": "N",
-   "peso": 1
+   "peso": 1,
+   "sigla": "PEC 45/2019",
+   "titulo": "Reforma tributária: troca 5 impostos (PIS, Cofins, IPI, ICMS e ISS) por CBS e IBS (2º turno na Câmara)",
+   "tema": "economia"
   },
-  "2463814-46": {
+  "2541109-88": {
    "posicao": "N",
-   "peso": 1
+   "peso": 1,
+   "sigla": "PLP 163/2025",
+   "titulo": "Tira do limite de gastos do governo e das metas fiscais algumas despesas temporárias com educação e saúde",
+   "tema": "economia"
   },
-  "2360457-45": {
+  "2580259-24": {
    "posicao": "N",
-   "peso": 1
+   "peso": 1,
+   "sigla": "PLP 230/2025",
+   "titulo": "Proíbe o governo de bloquear (contingenciar) o dinheiro do Fundo de Universalização das Telecomunicações (Fust)",
+   "tema": "economia"
   },
   "2485066-33": {
    "posicao": "N",
-   "peso": 1
+   "peso": 1,
+   "sigla": "PLP 22/2025",
+   "titulo": "Dá mais prazo para pagar despesas de anos anteriores (restos a pagar) do Orçamento de 2024",
+   "tema": "economia"
   },
-  "2466108-33": {
+  "2463814-46": {
    "posicao": "N",
-   "peso": 1
+   "peso": 1,
+   "sigla": "MPV 1268/2024",
+   "titulo": "Libera R$ 938 milhões em crédito extraordinário para vários ministérios",
+   "tema": "economia"
   },
-  "2438467-47": {
+  "2383019-54": {
    "posicao": "N",
-   "peso": 1
+   "peso": 1,
+   "sigla": "PLP 177/2023",
+   "titulo": "Aumenta de 513 para 531 o número de deputados federais, a partir de 2027",
+   "tema": "economia"
   },
-  "2162802-89": {
+  "2578879-38": {
    "posicao": "N",
-   "peso": 1
+   "peso": 1,
+   "sigla": "PL 5490/2025",
+   "titulo": "Cria cargos e funções no Conselho Nacional de Justiça (CNJ)",
+   "tema": "economia"
+  },
+  "2382675-97": {
+   "posicao": "N",
+   "peso": 1,
+   "sigla": "PL 4133/2023",
+   "titulo": "Define regras gerais para a política da indústria, da tecnologia e do comércio exterior do Brasil (o governo escolhe setores para ajudar)",
+   "tema": "economia"
+  },
+  "2655570-39": {
+   "posicao": "N",
+   "peso": 1,
+   "sigla": "PLP 299/2026",
+   "titulo": "Ajuste fiscal do governo: muda o arcabouço fiscal e amplia a arrecadação federal a partir de 2027",
+   "tema": "economia"
+  },
+  "2482078-57": {
+   "posicao": "S",
+   "peso": 1,
+   "sigla": "PDL 3/2025",
+   "titulo": "Derruba a Resolução 258/2024 do Conanda, sobre o atendimento de crianças e adolescentes vítimas de violência sexual, incluindo o acesso ao aborto previsto em lei",
+   "tema": "valores"
+  },
+  "2351506-122": {
+   "posicao": "S",
+   "peso": 1,
+   "sigla": "PEC 5/2023",
+   "titulo": "Garante a isenção de impostos de templos religiosos e entidades sem fins lucrativos (2º turno)",
+   "tema": "valores"
+  },
+  "2349493-82": {
+   "posicao": "S",
+   "peso": 1,
+   "sigla": "PL 709/2023",
+   "titulo": "Muda a lei da reforma agrária para impor impedimentos a quem invade propriedades",
+   "tema": "valores"
+  },
+  "345311-270": {
+   "posicao": "S",
+   "peso": 1,
+   "sigla": "PL 490/2007",
+   "titulo": "Marco temporal: terra indígena só onde havia ocupação indígena em 5 de outubro de 1988",
+   "tema": "valores"
+  },
+  "2439779-55": {
+   "posicao": "N",
+   "peso": 1,
+   "sigla": "PL 1958/2021",
+   "titulo": "Reserva 30% das vagas de concursos públicos para pretos, pardos, indígenas e quilombolas",
+   "tema": "valores"
   }
  },
- "definido_em": "2026-11-19",
- "_regra": "Conta todas as votações marcadas do período em que o parlamentar estava no mandato. Faltar, se abster ou obstruir conta como não alinhado: ele está lá para votar."
+ "definido_em": "2026-12-17",
+ "_regra": "Conta todas as votações marcadas do período em que o parlamentar estava no mandato. Faltar, se abster ou obstruir conta como não alinhado: ele está lá para votar.",
+ "pautas": {
+  "PEC 32/2015": {
+   "posicao": "S",
+   "tema": "segurança",
+   "titulo": "Reduz a maioridade penal de 18 para 16 anos"
+  },
+  "PEC 333/2017": {
+   "posicao": "S",
+   "tema": "anticorrupção",
+   "titulo": "Acaba com o foro privilegiado"
+  },
+  "PEC 8/2021": {
+   "posicao": "S",
+   "tema": "valores",
+   "titulo": "Limita as decisões individuais (monocráticas) de ministros do STF"
+  },
+  "PEC 45/2023": {
+   "posicao": "S",
+   "tema": "segurança",
+   "titulo": "Põe na Constituição que portar e possuir droga é crime, em qualquer quantidade"
+  },
+  "PL 2630/2020": {
+   "posicao": "N",
+   "tema": "valores",
+   "titulo": "PL da Censura (Fake News): regras para as redes sociais removerem conteúdo"
+  }
+ }
 }
