@@ -16,7 +16,7 @@ try:
 except Exception as e:
     print("sem votacoesProposicoes", e); vp = pd.DataFrame(columns=["idVotacao"])
 plen = vot[vot.siglaOrgao == "PLEN"].drop_duplicates("id").set_index("id")
-vv = vv[vv.idVotacao.isin(plen.index)]
+vv = vv[vv.idVotacao.isin(plen.index)].copy(); vv["voto"] = vv.voto.fillna("-")
 cnt = vv.groupby(["idVotacao", "deputado_siglaPartido", "voto"]).size()
 tot = vv.groupby(["idVotacao", "voto"]).size()
 def pos(i, p):
@@ -34,10 +34,10 @@ for r in vp.to_dict("records"):
     P[r["idVotacao"]].append([sig, str(r.get("proposicao_ementa", ""))[:220]])
 out = []
 for i in sorted(set(vv.idVotacao), key=lambda i: plen.data[i]):
-    t = tot.loc[i]
+    t = tot.loc[i] if i in tot.index.get_level_values(0) else {}
     out.append({"id": i, "data": plen.data[i][:10], "desc": str(plen.descricao[i])[:400], "sim": int(t.get("Sim", 0)), "nao": int(t.get("Não", 0)),
                 "PL": pos(i, "PL"), "PT": pos(i, "PT"), "NOVO": pos(i, "NOVO"), "gov": O[i].get("Governo", ""), "opo": O[i].get("Oposição", ""),
-                "prop": P.get(i, [])[:4]})
+                "prop": P.get(i, [])[:4], "titulo": [str(x)[:160] for x in vp[vp.idVotacao == i].proposicao_titulo.unique()[:3]] if "proposicao_titulo" in vp else []})
 os.makedirs("analise", exist_ok=True)
 json.dump(out, open("analise/votacoes_camara.json", "w"), ensure_ascii=False)
 print(len(out), "votações")
